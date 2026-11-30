@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatemeh Khazri — Design Portfolio 2026</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/portfolio.css" />
+</head>
+<body>
+  <!-- Top Apple-Style Glassmorphic Navigation Bar -->
+  <header class="site-nav">
+    <a href="#page-01" class="nav-brand">FATEMEH KHAZRI</a>
+    <nav class="nav-tabs" id="navTabs" aria-label="Portfolio Chapters"></nav>
+    <div class="nav-actions">
+      <span class="nav-page-pill" id="navPagePill">01 / 36</span>
+      <button type="button" class="nav-grid-btn" id="openIndexBtn">All 36 Pages</button>
+    </div>
+  </header>
+
+  <!-- All 36 Pages Rendered Here -->
+  <main id="portfolioRoot"></main>
+
+  <!-- Floating Bottom Pager -->
+  <div class="floating-pager" role="navigation" aria-label="Page Controls">
+    <button type="button" class="pager-btn" id="prevPageBtn" disabled>← Prev</button>
+    <span class="pager-label" id="pagerLabel">01 / 36</span>
+    <button type="button" class="pager-btn" id="nextPageBtn">Next →</button>
+    <button type="button" class="pager-btn" id="replayPageBtn" title="Replay current page animation">↻ Replay</button>
+  </div>
+
+  <!-- 36-Page Overview Modal -->
+  <div class="modal-backdrop" id="indexModal" role="dialog" aria-modal="true" aria-label="All 36 Pages">
+    <button type="button" class="modal-close-btn" id="closeIndexBtn" aria-label="Close">×</button>
+    <div class="index-panel">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;">
+        <h2 class="display-serif" style="font-size:32px;">Portfolio <span class="display-italic">Index</span></h2>
+        <span style="font-size:12px;letter-spacing:0.14em;opacity:0.65;">36 PAGES · CLICK TO JUMP</span>
+      </div>
+      <div class="index-grid" id="indexGrid"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Artwork Lightbox">
+    <button type="button" class="modal-close-btn" id="closeLightboxBtn" aria-label="Close">×</button>
+    <img src="" alt="Expanded Artwork" class="lightbox-img" id="lightboxImg" />
+  </div>
+
+  <script src="js/pages-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+Package Report
+
+-----------------------------------------------------------------------------
+Document:
+Name: DDV.ai
+Color Mode: RGB color
+Color Profile: sRGB IEC61966-2.1
+Ruler Units: pixels
+Artboard Dimensions: 1920 px x 1080 px
+Show Images in Outline Mode: OFF
+Highlight Substituted Fonts: OFF
+Highlight Substituted Glyphs: OFF
+Preserve Text Editability
+Simulate Colored Paper: OFF
+
+-----------------------------------------------------------------------------
+Spot Color Objects:
+
+-----------------------------------------------------------------------------
+Missing Fonts:NONE
+
+-----------------------------------------------------------------------------
+Protected Fonts that were not packaged:NONE
+
+-----------------------------------------------------------------------------
+Fonts:
+Arial Italic (TrueType)
+Arial Bold (TrueType)
+Arial (TrueType)
+Georgia (OTF)
+Georgia Italic (OTF)
+Bodoni MT (OTF)
+Bodoni MT Italic (OTF)
+Bodoni MT Bold (OTF)
+Times New Roman Italic (TrueType)
+Bradley Hand ITC (OTF)
+Adobe Arabic (OTF)
+
+-----------------------------------------------------------------------------
+Embedded Fonts:
+NONE
+
+-----------------------------------------------------------------------------
+Missing Links:
+
+E:\??\post04 linkedind_page007.jpg
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 9565K, 2500 by 1306 pixels
+Dimensions: 1070.928 by 559.453 points 
+Resolution: 168.079 by 168.079 pixels per inch
+
+
+-----------------------------------------------------------------------------
+Linked Images:
+
+C:\Users\Omen\Downloads\Screenshot 2026-11-28 033814.png
+Type: Transparent RGB
+Bits per Pixel: 32
+Channels: 4
+Size: 2462K, 867 by 727 pixels
+Dimensions: 636.583 by 533.79 points 
+Resolution: 98.061 by 98.061 pixels per inch
+
+
+C:\Users\Omen\Downloads\Screenshot 2026-11-28 033851.png
+Type: Transparent RGB
+Bits per Pixel: 32
+Channels: 4
+Size: 794K, 288 by 706 pixels
+Dimensions: 217.165 by 532.357 points 
+Resolution: 95.485 by 95.485 pixels per inch
+
+
+C:\Users\Omen\Downloads\Maml Das Handbag Prototype.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1918.628 by 1079.802 points 
+Resolution: 62.745 by 62.745 pixels per inch
+
+
+E:\????????\??????? ???? copy-31.jpg
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 105505K, 8001 by 4501 pixels
+Dimensions: 815.29 by 458.645 points 
+Resolution: 706.585 by 706.585 pixels per inch
+
+
+E:\sho\a_Use_the_uploaded_ima (1).webp
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 3036K, 1472 by 704 pixels
+Dimensions: 725.255 by 346.861 points 
+Resolution: 146.133 by 146.133 pixels per inch
+
+
+C:\Users\Omen\Downloads\a_???_?????_???_??????.webp
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 11773K, 2672 by 1504 pixels
+Dimensions: 1020.146 by 574.214 points 
+Resolution: 188.585 by 188.585 pixels per inch
+
+
+C:\Users\Omen\Downloads\TRACE Textured Bag Presentation.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 891.972 by 502.001 points 
+Resolution: 134.964 by 134.964 pixels per inch
+
+
+E:\????????\??????? ???? copy-08.jpg
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 105505K, 8001 by 4501 pixels
+Dimensions: 713.084 by 401.149 points 
+Resolution: 807.86 by 807.86 pixels per inch
+
+
+C:\Users\Omen\Downloads\Thank You — Selected Works 2026.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1914.423 by 1077.436 points 
+Resolution: 62.883 by 62.883 pixels per inch
+
+
+C:\Users\Omen\Downloads\ChatGPT Image Nov 28, 2026, 01_46_03 AM-1.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1915.474 by 1078.027 points 
+Resolution: 62.848 by 62.848 pixels per inch
+
+
+C:\Users\Omen\Downloads\ChatGPT Image Nov 28, 2026, 01_46_06 AM-2.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1920.204 by 1080.689 points 
+Resolution: 62.693 by 62.693 pixels per inch
+
+
+C:\Users\Omen\Downloads\Seven Stages Collection Showcase.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1921.255 by 1081.281 points 
+Resolution: 62.659 by 62.659 pixels per inch
+
+
+C:\Users\Omen\Downloads\a_???_?????_???_??????.webp
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 11773K, 2672 by 1504 pixels
+Dimensions: 1915.819 by 1078.365 points 
+Resolution: 100.419 by 100.419 pixels per inch
+
+
+E:\????????\??????? ???? copy-39.jpg
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 105505K, 8001 by 4501 pixels
+Dimensions: 1920.24 by 1080.24 points 
+Resolution: 300 by 300 pixels per inch
+
+
+C:\Users\Omen\Downloads\Sculptural Brown Ballet Flat.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1922.832 by 1082.168 points 
+Resolution: 62.608 by 62.608 pixels per inch
+
+
+C:\Users\Omen\Downloads\Sculptural Elegance Footwear Mood Board (1).png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1915.485 by 1078.033 points 
+Resolution: 62.848 by 62.848 pixels per inch
+
+
+C:\Users\Omen\Downloads\Sculptural Elegance_ Chocolate Leather Shoe (2).png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1922.832 by 1082.168 points 
+Resolution: 62.608 by 62.608 pixels per inch
+
+
+C:\Users\Omen\Downloads\Form Development_ Ribbed Ballet Flat Concept.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1918.628 by 1079.802 points 
+Resolution: 62.745 by 62.745 pixels per inch
+
+
+C:\Users\Omen\Downloads\Trace_ Final Design Board-5.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1927.036 by 1084.534 points 
+Resolution: 62.471 by 62.471 pixels per inch
+
+
+C:\Users\Omen\Downloads\Architectural Trace Bag Design Board-2.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1933.837 by 1088.361 points 
+Resolution: 62.251 by 62.251 pixels per inch
+
+
+C:\Users\Omen\Downloads\TRACE Bag Digital Development Portfolio-4.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1922.832 by 1082.168 points 
+Resolution: 62.608 by 62.608 pixels per inch
+
+
+C:\Users\Omen\Downloads\Detachable Handle Design Development.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1918.628 by 1079.802 points 
+Resolution: 62.745 by 62.745 pixels per inch
+
+
+C:\Users\Omen\Downloads\TRACE Textured Bag Presentation.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1924.672 by 1083.203 points 
+Resolution: 62.548 by 62.548 pixels per inch
+
+
+C:\Users\Omen\Downloads\ChatGPT Image Nov 26, 2026, 09_35_42 PM-3.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1916 by 1078.323 points 
+Resolution: 62.831 by 62.831 pixels per inch
+
+
+C:\Users\Omen\Downloads\ChatGPT Image Nov 26, 2026, 09_35_40 PM-2.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1924.263 by 1082.973 points 
+Resolution: 62.561 by 62.561 pixels per inch
+
+
+C:\Users\Omen\Downloads\Handbag Design Development_ From Exploration to Final Concept.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4606K, 1671 by 941 pixels
+Dimensions: 1916.551 by 1079.279 points 
+Resolution: 62.775 by 62.775 pixels per inch
+
+
+C:\Users\Omen\Downloads\Hormuz Island_ Cultural Origins.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1918.102 by 1079.506 points 
+Resolution: 62.762 by 62.762 pixels per inch
+
+
+C:\Users\Omen\Downloads\Hormuz Origins Editorial Collage.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1919.153 by 1080.098 points 
+Resolution: 62.728 by 62.728 pixels per inch
+
+
+C:\Users\Omen\Downloads\??????? ???? copy-08.png
+Type: Transparent RGB
+Bits per Pixel: 32
+Channels: 4
+Size: 140673K, 8001 by 4501 pixels
+Dimensions: 2546.418 by 1432.5 points 
+Resolution: 226.228 by 226.228 pixels per inch
+
+
+C:\Users\Omen\Downloads\??????.png
+Type: Transparent RGB
+Bits per Pixel: 32
+Channels: 4
+Size: 1028K, 543 by 485 pixels
+Dimensions: 167.905 by 149.97 points 
+Resolution: 232.847 by 232.847 pixels per inch
+
+
+C:\Users\Omen\Downloads\???.png
+Type: Transparent RGB
+Bits per Pixel: 32
+Channels: 4
+Size: 2263K, 729 by 795 pixels
+Dimensions: 174.96 by 190.8 points 
+Resolution: 300 by 300 pixels per inch
+
+
+C:\Users\Omen\Downloads\SCCS.png
+Type: Transparent RGB
+Bits per Pixel: 32
+Channels: 4
+Size: 1766K, 434 by 1042 pixels
+Dimensions: 107.241 by 257.478 points 
+Resolution: 291.38 by 291.38 pixels per inch
+
+
+C:\Users\Omen\Downloads\Layer 2.png
+Type: Transparent RGB
+Bits per Pixel: 32
+Channels: 4
+Size: 1755K, 681 by 660 pixels
+Dimensions: 195.597 by 189.565 points 
+Resolution: 250.679 by 250.679 pixels per inch
+
+
+C:\Users\Omen\Downloads\Persian-Inspired Golden Flight.png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 4609K, 1672 by 941 pixels
+Dimensions: 1920.73 by 1080.985 points 
+Resolution: 62.676 by 62.676 pixels per inch
+
+
+C:\Users\Omen\Downloads\b_High-end_sofa_inspir (2).png
+Type: RGB
+Bits per Pixel: 24
+Channels: 3
+Size: 27759K, 3760 by 2520 pixels
+Dimensions: 1921.952 by 1288.117 points 
+Resolution: 140.857 by 140.857 pixels per inch
