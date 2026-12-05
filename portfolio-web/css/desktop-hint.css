@@ -1,0 +1,11 @@
+/* Suggestion shown to phone visitors: the portfolio is best on a laptop or desktop */
+.desktop-hint { position: fixed; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(26, 22, 20, 0.72); backdrop-filter: blur(8px); }
+.desktop-hint.is-open { display: flex; animation: dh-in 0.45s ease both; }
+.desktop-hint-card { width: min(100%, 360px); padding: 34px 26px 26px; text-align: center; background: #f6f2ea; border: 1px solid rgba(43, 35, 31, 0.18); border-top: 2px solid #742d39; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.desktop-hint-icon { width: 96px; height: auto; margin: 0 auto 18px; color: #742d39; }
+.desktop-hint-eyebrow { margin: 0 0 8px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #877b72; }
+.desktop-hint h2 { margin: 0 0 12px; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 26px; line-height: 1.15; color: #211d1b; }
+.desktop-hint h2 em { color: #742d39; }
+.desktop-hint p.desktop-hint-text { margin: 0 0 24px; font-family: Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.5; color: #6a5f58; }
+.desktop-hint button { border: 0; border-bottom: 1px solid #742d39; background: none; padding: 8px 2px; color: #742d39; font: inherit; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+@keyframes dh-in { from { opacity: 0; } to { opacity: 1; } }

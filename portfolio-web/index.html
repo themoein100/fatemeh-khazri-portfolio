@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/selected-works.css" />
   <link rel="stylesheet" href="css/contact.css" />
   <link rel="stylesheet" href="css/reader.css" />
+  <link rel="stylesheet" href="css/desktop-hint.css" />
 </head>
 <body>
   <!-- Top Apple-Style Glassmorphic Navigation Bar -->
@@ -26,6 +27,17 @@
 
   <!-- Project pages (5–35) are stored here and shown in the reader when a book is clicked -->
   <div id="projectStore" hidden aria-hidden="true"></div>
+
+  <!-- Phone notice: best viewed on laptop / desktop -->
+  <div class="desktop-hint" id="desktopHint" role="dialog" aria-modal="true" aria-labelledby="desktopHintTitle">
+    <div class="desktop-hint-card">
+      <svg class="desktop-hint-icon" viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="14" y="6" width="68" height="42" rx="3"/><path d="M6 54h84l-6 4H12z" fill="currentColor" stroke="none" opacity=".85"/><path d="M40 14h16M40 22h24M40 30h10" stroke-linecap="round" opacity=".5"/></svg>
+      <p class="desktop-hint-eyebrow">A small suggestion</p>
+      <h2 id="desktopHintTitle">Best viewed on a <em>laptop or desktop.</em></h2>
+      <p class="desktop-hint-text">This portfolio is designed for a larger screen. You can still continue on your phone.</p>
+      <button type="button" data-dh-close>Continue on mobile</button>
+    </div>
+  </div>
 
   <!-- Project reader -->
   <div class="project-reader" id="projectReader" hidden>
@@ -74,5 +86,6 @@
   <script src="js/app.js"></script>
   <script src="js/selected-works.js"></script>
   <script src="js/contact.js"></script>
+  <script src="js/desktop-hint.js"></script>
 </body>
 </html>
