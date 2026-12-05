@@ -1,0 +1,23 @@
+/* Project reader: shows the project's pages when a book on the shelf is clicked */
+.project-reader { position: fixed; inset: 0; z-index: 150; display: flex; }
+.project-reader[hidden] { display: none; }
+.pr-backdrop { position: absolute; inset: 0; background: rgba(26, 22, 20, 0.68); backdrop-filter: blur(7px); }
+.pr-panel { position: relative; display: flex; flex-direction: column; width: 100%; height: 100dvh; margin: 0 auto; background: var(--bg-paper, #f3efe7); outline: 0; animation: pr-open 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes pr-open { from { opacity: 0; transform: translateY(24px) scale(0.985); } to { opacity: 1; transform: none; } }
+.pr-header, .pr-footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(14px, 3vw, 28px); background: #f5f1e9; }
+.pr-header { min-height: 58px; border-bottom: 1px solid rgba(43, 35, 31, 0.2); }
+.pr-footer { min-height: 52px; border-top: 1px solid rgba(43, 35, 31, 0.2); }
+.pr-brand { color: #211d1b; text-decoration: none; font-size: 10px; letter-spacing: 0.15em; }
+.pr-brand span, .pr-brand b { color: #877b72; font-weight: 400; }
+.pr-controls { display: flex; align-items: center; gap: 24px; color: #742d39; font-size: 10px; letter-spacing: 0.12em; }
+.pr-close, .pr-footer button { border: 0; background: none; color: #742d39; cursor: pointer; font: inherit; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 0; }
+.pr-close b { font-size: 16px; font-weight: 400; margin-left: 4px; }
+.pr-footer span { color: #84786f; font-size: 9px; letter-spacing: 0.17em; }
+.pr-content { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; }
+.pr-content .portfolio-page { border-bottom: 1px solid rgba(37, 35, 33, 0.08); }
+.pr-content .portfolio-page > .page-inner { padding-top: 0; }
+@media (max-width: 600px) {
+  .pr-brand { font-size: 8px; letter-spacing: 0.1em; }
+  .pr-footer span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pr-panel { animation: none; } }

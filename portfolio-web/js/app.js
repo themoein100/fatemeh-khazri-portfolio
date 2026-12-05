@@ -20,6 +20,20 @@
   const chapters = window.PORTFOLIO_CHAPTERS || [];
   let currentPageNum = 1;
 
+  // Project pages (5–35) live inside the project reader; the main scroll is Cover → About → Journey → Works → Contact.
+  const isProjectPage = (n) => n >= 5 && n <= 35;
+  const mainPages = pages.filter((p) => !isProjectPage(p.page));
+  const projectPages = pages.filter((p) => isProjectPage(p.page));
+  const flow = mainPages.map((p) => p.page);
+  const projectStarts = chapters.filter((c) => isProjectPage(c.page)).map((c) => c.page);
+  const projects = projectStarts.map((start, i) => ({
+    start,
+    end: i + 1 < projectStarts.length ? projectStarts[i + 1] - 1 : 35,
+    label: chapters.find((c) => c.page === start).label
+  }));
+  const projectIndexOfPage = (n) => projects.findIndex((pr) => n >= pr.start && n <= pr.end);
+  const navChapters = chapters.filter((c) => !isProjectPage(c.page));
+
   function pad2(n) {
     return String(n).padStart(2, '0');
   }
@@ -35,7 +49,7 @@
   // ------------------------------------------------------------------------
   // 1. Render Top Chapter Tab Bar
   // ------------------------------------------------------------------------
-  navTabsEl.innerHTML = chapters
+  navTabsEl.innerHTML = navChapters
     .map(
       (c, i) =>
         `<button type="button" class="nav-tab${i === 0 ? ' is-active' : ''}" data-target="${c.id}" data-chapter="${c.label}">${c.label}</button>`
@@ -200,33 +214,54 @@
     }
 
     if (p.type === 'works') {
+      const first = p.works[0];
       return `
-        <div class="page-eyebrow" data-reveal data-delay="40">
-          <span>${p.eyebrowLeft}</span>
-          <span class="page-eyebrow-accent">${p.eyebrowRight}</span>
-        </div>
-        <h2 class="display-serif" style="font-size:clamp(42px,5vw,76px);" data-reveal data-delay="100">
-          ${p.title} <span class="display-italic">${p.titleItalic}</span>
-        </h2>
-        <div class="works-grid" data-reveal="media" data-delay="220">
-          ${p.works
-            .map(
-              (w) => `
-            <button type="button" class="work-card" data-jump="${w.target}">
-              <div class="work-card-img">
-                <img src="${w.img}" alt="${w.title}" loading="lazy" />
+        <div class="fk-selected-works" aria-labelledby="fk-selected-title" data-reveal="media" data-delay="60">
+          <div class="fk-section-heading">
+            <div class="fk-eyebrow"><span>${p.eyebrowLeft}</span><span>${p.eyebrowRight}</span></div>
+            <div class="fk-heading-row">
+              <div>
+                <p class="fk-overline">A personal design archive</p>
+                <h2 id="fk-selected-title">${p.title} <em>${p.titleItalic}</em></h2>
               </div>
-              <div class="work-card-body">
-                <div>
-                  <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.65;">${w.category}</div>
-                  <div style="font-weight:700;font-size:15px;margin-top:3px;letter-spacing:0.03em;">${w.title}</div>
+              <p class="fk-heading-note">A studio wall, six volumes,<br>and the stories held inside.</p>
+            </div>
+          </div>
+          <div class="fk-studio" data-fk-studio>
+            <div class="fk-wall" aria-label="A curated studio moodboard made from original portfolio pages">
+              <div class="fk-wall-caption"><span>01 / RESEARCH WALL</span><span>Culture · Material · Form · Imagination</span></div>
+              <div class="fk-moodboard">
+                ${p.moodboard
+                  .map(
+                    (m) => `<figure class="fk-pin fk-pin--${m.cls}" data-fk-drag tabindex="0" aria-label="Drag to rearrange this moodboard image"><img src="assets/selected-works/moodboard/${m.img}.webp" alt="${m.alt}" loading="lazy" /><figcaption>${m.caption}</figcaption></figure>`
+                  )
+                  .join('')}
+                <div class="fk-sticky-note fk-sticky-note--a" data-fk-drag tabindex="0" aria-label="Drag this studio note">Culture / Material<br>Form / Imagination</div>
+                <div class="fk-sticky-note fk-sticky-note--b" data-fk-drag tabindex="0" aria-label="Drag this studio note">Observe.<br>Collect. Refine.</div>
+              </div>
+              <div class="fk-active-note" aria-live="polite">
+                <span class="fk-active-index">${first.num} / 06</span>
+                <h3 data-fk-active-title>${first.title}</h3>
+                <p data-fk-active-description>${first.desc}</p>
+                <button type="button" class="fk-open-link" data-fk-active-open data-jump="${first.target}">Open sketchbook <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <div class="fk-shelf-zone" aria-label="One continuous bookshelf with six project sketchbooks">
+              <div class="fk-bookshelf">
+                <div class="fk-shelf-heading"><span>02 / THE PROJECT SHELF</span><span>Six volumes · One design practice</span></div>
+                <div class="fk-spine-row" data-fk-books aria-label="Choose a project by its book spine">
+                  ${p.works
+                    .map(
+                      (w, i) => `<button class="fk-book fk-book--${['maml', 'trace', 'shoe', 'strata', 'echo', 'seven'][i]}" type="button" data-project="${w.target}" data-jump="${w.target}" data-num="${w.num}" data-title="${w.title}" data-desc="${w.desc}" aria-label="Open ${w.aria}"><span class="fk-book-pages" aria-hidden="true"></span><span class="fk-book-spine"><span class="fk-spine-number">${w.num}</span><strong class="fk-spine-title">${w.spine}</strong><span class="fk-spine-category">${w.category}</span></span><span class="fk-book-cover"><img src="${w.cover}" alt="${w.title} project cover" loading="lazy" /><span class="fk-cover-index">${w.num} / 06</span><strong>${w.titleHtml}</strong><small>${w.caption}</small></span></button>`
+                    )
+                    .join('')}
                 </div>
-                <span class="work-num">${w.num}</span>
+                <div class="fk-long-shelf" aria-hidden="true"><span class="fk-shelf-bracket fk-shelf-bracket--one"></span><span class="fk-shelf-bracket fk-shelf-bracket--two"></span><span class="fk-shelf-bracket fk-shelf-bracket--three"></span></div>
+                <div class="fk-shelf-caption"><span>FATEMEH KHAZRI / DESIGN ARCHIVE</span><span>HOVER OR TAP A SPINE · CLICK TO OPEN</span></div>
               </div>
-            </button>
-          `
-            )
-            .join('')}
+            </div>
+            <p class="fk-studio-hint"><span>↗</span> Pull a book from the shelf · click to explore the project</p>
+          </div>
         </div>
       `;
     }
@@ -463,33 +498,40 @@
 
     if (p.type === 'outro') {
       return `
-        <div class="page-eyebrow" data-reveal data-delay="40">
-          <span>${p.eyebrowLeft}</span>
-          <span class="page-eyebrow-accent">${p.eyebrowRight}</span>
-        </div>
-        <div class="outro-layout">
-          <div style="display:flex;flex-direction:column;gap:16px;">
-            <h2 class="outro-title" data-reveal data-delay="100">
-              ${p.title} <span class="italic">${p.titleItalic}</span>
-            </h2>
-            <div style="margin-top:4px;" data-reveal data-delay="160">
-              <div style="font-size:20px;font-weight:700;">Fatemeh Khazri</div>
-              <div style="font-size:15px;opacity:0.78;margin-top:2px;">${p.role}</div>
-            </div>
-            <p style="font-size:12px;letter-spacing:0.15em;opacity:0.68;text-transform:uppercase;" data-reveal data-delay="200">${p.tagline}</p>
-            <div class="hairline-rule" data-reveal="rule" data-delay="230"></div>
-            <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;" data-reveal data-delay="260">
-              <a href="${p.linkedin}" target="_blank" rel="noopener noreferrer" class="accent-link">My linkedin: ${p.linkedinText} ↗</a>
-              <span style="opacity:0.82;">My phone number: ${p.phone}</span>
-            </div>
-            <div style="margin-top:10px;" data-reveal data-delay="300">
-              <button type="button" class="nav-grid-btn" data-jump="page-01">↑ Back to Cover</button>
-            </div>
-          </div>
-          <div class="board-showcase" data-reveal="media" data-delay="280" data-lightbox="${p.images[0]}">
-            <img src="${p.images[0]}" alt="Thank You Artwork" loading="lazy" />
-            <span class="board-zoom-hint">Click to Zoom ↗</span>
-          </div>
+        <div data-reveal="media" data-delay="60">
+<section class="fk-contact" aria-labelledby="fk-contact-title">
+  <div class="fk-contact-inner">
+    <div class="fk-contact-topline"><span>FATEMEH KHAZRI</span><span>LET'S CONNECT / 2026</span></div>
+    <div class="fk-contact-grid">
+      <div class="fk-thankyou">
+        <p class="fk-contact-kicker">A NOTE BEFORE YOU LEAVE</p>
+        <h2 id="fk-contact-title">Thank <em>you.</em></h2>
+        <div class="fk-contact-rule"></div>
+        <p class="fk-contact-name">Fatemeh Khazri</p>
+        <p class="fk-contact-role">Industrial &amp; Accessory Designer</p>
+        <p class="fk-contact-manifesto">Culture / Material /<br>Form / Imagination</p>
+        <a class="fk-contact-linkedin" href="https://www.linkedin.com/in/fateme-khezri-b962273ab" target="_blank" rel="noreferrer">MY LINKEDIN <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="fk-note-wrap">
+        <div class="fk-note-meta"><span>LEAVE A NOTE</span><span>01 / 01</span></div>
+        <form class="fk-note-paper" data-fk-contact-form novalidate>
+          <div class="fk-note-paper-head"><span class="fk-note-paper-title">Dear Fatemeh,</span><span class="fk-note-date" data-fk-note-date></span></div>
+          <label class="fk-sr-only" for="fk-note-name">Your name</label>
+          <input id="fk-note-name" name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="80">
+          <label class="fk-sr-only" for="fk-note-email">Your email</label>
+          <input id="fk-note-email" name="email" type="email" placeholder="Your email address" autocomplete="email" required maxlength="120">
+          <label class="fk-sr-only" for="fk-note-message">Your message</label>
+          <textarea id="fk-note-message" name="message" placeholder="Write your note here…" rows="5" required maxlength="2000"></textarea>
+          <div class="fk-note-bottom"><span class="fk-note-signoff">Warm regards,</span><button type="submit" class="fk-note-send">SEND YOUR NOTE <span aria-hidden="true">↗</span></button></div>
+          <p class="fk-note-status" data-fk-note-status role="status" aria-live="polite">A little note can start a lovely conversation.</p>
+        </form>
+        <p class="fk-note-footnote">A PERSONAL MESSAGE, DIRECTLY TO THE STUDIO.</p>
+      </div>
+    </div>
+    <div class="fk-contact-footer"><span>FATEMEH KHAZRI / DESIGN PORTFOLIO</span><span>THANK YOU FOR TAKING THE TIME.</span></div>
+  </div>
+</section>
         </div>
       `;
     }
@@ -513,9 +555,7 @@
     `;
   }
 
-  root.innerHTML = pages
-    .map(
-      (p) => `
+  const sectionMarkup = (p) => `
     <section
       class="portfolio-page ${themeClass(p.theme)}"
       id="page-${pad2(p.page)}"
@@ -527,9 +567,11 @@
         ${renderPageContent(p)}
       </div>
     </section>
-  `
-    )
-    .join('');
+  `;
+
+  root.innerHTML = mainPages.map(sectionMarkup).join('');
+  const projectStore = document.getElementById('projectStore');
+  projectStore.innerHTML = projectPages.map(sectionMarkup).join('');
 
   // Render 36-Page Overview Grid
   indexGrid.innerHTML = pages
@@ -561,7 +603,7 @@
     revealSection(section);
   }
 
-  const pageSections = Array.from(document.querySelectorAll('.portfolio-page'));
+  const pageSections = Array.from(root.querySelectorAll('.portfolio-page'));
 
   const revealObserver = new IntersectionObserver(
     (entries) => {
@@ -584,12 +626,13 @@
           const isDark = sec.dataset.dark === '1';
 
           document.body.classList.toggle('is-dark-section', isDark);
-          navPagePill.textContent = `${pad2(currentPageNum)} / 36`;
-          pagerLabel.textContent = `${pad2(currentPageNum)} / 36`;
-          prevBtn.disabled = currentPageNum <= 1;
-          nextBtn.disabled = currentPageNum >= pages.length;
+          const flowIdx = flow.indexOf(currentPageNum);
+          navPagePill.textContent = `${pad2(flowIdx + 1)} / ${pad2(flow.length)}`;
+          pagerLabel.textContent = `${pad2(flowIdx + 1)} / ${pad2(flow.length)}`;
+          prevBtn.disabled = flowIdx <= 0;
+          nextBtn.disabled = flowIdx >= flow.length - 1;
 
-          const activeChapter = [...chapters].reverse().find((c) => currentPageNum >= c.page) || chapters[0];
+          const activeChapter = navChapters.find((c) => c.page === currentPageNum) || navChapters[0];
           document.querySelectorAll('.nav-tab').forEach((tab) => {
             const isActive = activeChapter && tab.dataset.chapter === activeChapter.label;
             tab.classList.toggle('is-active', isActive);
@@ -614,12 +657,80 @@
   // ------------------------------------------------------------------------
   // 4. Interactive Controls (Jump, Pager, Tabs, Swatches, Tilt, Lightbox)
   // ------------------------------------------------------------------------
-  function jumpToPageId(id) {
-    const target = document.getElementById(id);
-    if (target) {
-      indexModal.classList.remove('is-open');
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // ---- Project reader (opens when a book / project link is clicked) ----
+  const reader = document.getElementById('projectReader');
+  const readerContent = document.getElementById('projectReaderContent');
+  const readerTitle = document.getElementById('projectReaderTitle');
+  const readerCount = document.getElementById('projectReaderCount');
+  let readerIndex = -1;
+  let readerReturnFocus = null;
+
+  function stowReaderSections() {
+    readerContent.querySelectorAll('.portfolio-page').forEach((s) => projectStore.appendChild(s));
+  }
+
+  function renderReader(i, scrollToId) {
+    stowReaderSections();
+    readerIndex = i;
+    const pr = projects[i];
+    const sections = Array.from(projectStore.querySelectorAll('.portfolio-page'))
+      .filter((s) => Number(s.dataset.page) >= pr.start && Number(s.dataset.page) <= pr.end)
+      .sort((x, y) => Number(x.dataset.page) - Number(y.dataset.page));
+    sections.forEach((s) => {
+      s.querySelectorAll('[data-reveal]').forEach((el) => el.classList.remove('is-visible'));
+      readerContent.appendChild(s);
+    });
+    readerTitle.textContent = pr.label.replace(/^\d+\s*/, '').toUpperCase();
+    readerCount.textContent = `${pad2(i + 1)} / ${pad2(projects.length)}`;
+    readerContent.scrollTop = 0;
+    const target = scrollToId && document.getElementById(scrollToId);
+    if (target) readerContent.scrollTop = target.offsetTop;
+    window.setTimeout(() => sections.forEach(revealSection), 60);
+  }
+
+  function openReader(i, scrollToId) {
+    if (reader.hidden) {
+      readerReturnFocus = document.activeElement;
+      reader.hidden = false;
+      document.body.style.overflow = 'hidden';
     }
+    renderReader(i, scrollToId);
+    reader.querySelector('.pr-panel').focus({ preventScroll: true });
+  }
+
+  function closeReader() {
+    if (reader.hidden) return;
+    stowReaderSections();
+    reader.hidden = true;
+    readerIndex = -1;
+    document.body.style.overflow = '';
+    if (readerReturnFocus && readerReturnFocus.focus) readerReturnFocus.focus({ preventScroll: true });
+  }
+
+  function stepReader(dir) {
+    openReader((readerIndex + dir + projects.length) % projects.length);
+  }
+
+  reader.addEventListener('click', (e) => {
+    if (e.target.closest('[data-pr-close]')) {
+      e.preventDefault();
+      return closeReader();
+    }
+    if (e.target.closest('[data-pr-prev]')) return stepReader(-1);
+    if (e.target.closest('[data-pr-next]')) return stepReader(1);
+  });
+
+  function jumpToPageId(id) {
+    const n = Number(String(id).replace('page-', ''));
+    indexModal.classList.remove('is-open');
+    if (isProjectPage(n)) {
+      const i = projectIndexOfPage(n);
+      if (i >= 0) openReader(i, n === projects[i].start ? null : id);
+      return;
+    }
+    closeReader();
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   document.addEventListener('click', (e) => {
@@ -656,11 +767,13 @@
   });
 
   prevBtn.addEventListener('click', () => {
-    if (currentPageNum > 1) jumpToPageId(`page-${pad2(currentPageNum - 1)}`);
+    const i = flow.indexOf(currentPageNum);
+    if (i > 0) jumpToPageId(`page-${pad2(flow[i - 1])}`);
   });
 
   nextBtn.addEventListener('click', () => {
-    if (currentPageNum < pages.length) jumpToPageId(`page-${pad2(currentPageNum + 1)}`);
+    const i = flow.indexOf(currentPageNum);
+    if (i >= 0 && i < flow.length - 1) jumpToPageId(`page-${pad2(flow[i + 1])}`);
   });
 
   replayPageBtn.addEventListener('click', () => {
@@ -680,13 +793,20 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      indexModal.classList.remove('is-open');
-      lightboxModal.classList.remove('is-open');
-    } else if (e.key === 'ArrowRight' && currentPageNum < pages.length) {
-      jumpToPageId(`page-${pad2(currentPageNum + 1)}`);
-    } else if (e.key === 'ArrowLeft' && currentPageNum > 1) {
-      jumpToPageId(`page-${pad2(currentPageNum - 1)}`);
+      if (lightboxModal.classList.contains('is-open')) lightboxModal.classList.remove('is-open');
+      else if (indexModal.classList.contains('is-open')) indexModal.classList.remove('is-open');
+      else closeReader();
+      return;
     }
+    if (e.target.closest && e.target.closest('input, textarea, [data-fk-drag]')) return;
+    if (!reader.hidden) {
+      if (e.key === 'ArrowRight') stepReader(1);
+      else if (e.key === 'ArrowLeft') stepReader(-1);
+      return;
+    }
+    const i = flow.indexOf(currentPageNum);
+    if (e.key === 'ArrowRight' && i >= 0 && i < flow.length - 1) jumpToPageId(`page-${pad2(flow[i + 1])}`);
+    else if (e.key === 'ArrowLeft' && i > 0) jumpToPageId(`page-${pad2(flow[i - 1])}`);
   });
 
   // Cover 3D Tilt + Specular Sheen

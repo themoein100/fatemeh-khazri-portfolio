@@ -91,12 +91,22 @@ window.PORTFOLIO_PAGES = [
     title: 'Selected',
     titleItalic: 'Works.',
     works: [
-      { num: '01', title: 'MAML DAS', category: 'Handbag Design', target: 'page-05', img: 'assets/images/extracted/img-277.jpg' },
-      { num: '02', title: 'TRACE', category: 'Accessory Design', target: 'page-12', img: 'assets/images/extracted/img-1122.jpg' },
-      { num: '03', title: 'SCULPTURAL ELEGANCE', category: 'Footwear Design', target: 'page-17', img: 'assets/images/extracted/img-278.jpg' },
-      { num: '04', title: 'MONOLITH', category: 'Furniture Collection', target: 'page-21', img: 'assets/images/extracted/img-279.jpg' },
-      { num: '05', title: 'ECHO', category: 'Lighting Design', target: 'page-26', img: 'assets/images/extracted/img-280.jpg' },
-      { num: '06', title: 'SEVEN STAGES', category: 'Packaging Design', target: 'page-32', img: 'assets/images/extracted/img-281.jpg' }
+      { num: '01', title: 'MAML DAS', titleHtml: 'MAML <i>DAS</i>', spine: 'MAML DAS', category: 'HANDBAG · HERITAGE', caption: 'HANDBAG DESIGN / CULTURAL HERITAGE', target: 'page-05', cover: 'assets/selected-works/covers/maml-das.webp', aria: 'MAML DAS — Handbag Design and Cultural Heritage', desc: 'Inspired by the culture, mythology, and ecosystem of Hormuz Island. The project translates the island’s myth and sensory landscape into a contemporary handbag.' },
+      { num: '02', title: 'TRACE', titleHtml: 'TRACE', spine: 'TRACE', category: 'TEXTURED BAG · ACCESSORY', caption: 'TEXTURED BAG / ACCESSORY DESIGN', target: 'page-12', cover: 'assets/selected-works/covers/trace.webp', aria: 'TRACE — Textured Bag and Accessory Design', desc: 'A study in surface, form, and function, exploring a sculptural texture and a structured volume for contemporary use.' },
+      { num: '03', title: 'SCULPTURAL ELEGANCE', titleHtml: 'SCULPTURAL <i>ELEGANCE</i>', spine: 'SCULPTURAL ELEGANCE', category: 'FOOTWEAR DESIGN', caption: 'FOOTWEAR DESIGN', target: 'page-17', cover: 'assets/selected-works/covers/sculptural-elegance.webp', aria: 'SCULPTURAL ELEGANCE — Footwear Design', desc: 'A study of skeletal lines and sculptural form. Biomorphic rhythm and the structure of a fish skeleton are translated into a refined, contemporary flat shoe.' },
+      { num: '04', title: 'STRATA', titleHtml: 'STRATA <i>/ MONOLITH</i>', spine: 'STRATA', category: 'FURNITURE · MONOLITH', caption: 'FURNITURE COLLECTION', target: 'page-21', cover: 'assets/selected-works/covers/strata-monolith.webp', aria: 'STRATA furniture collection, detailed project MONOLITH', desc: 'A furniture collection (detailed project: MONOLITH) investigating how natural stone and premium leather define structure and emotion.' },
+      { num: '05', title: 'ECHO', titleHtml: 'ECHO', spine: 'ECHO', category: 'LIGHTING DESIGN', caption: 'LIGHTING DESIGN', target: 'page-26', cover: 'assets/selected-works/covers/echo.webp', aria: 'ECHO — Lighting Design', desc: 'One object, two personalities, infinite ways to reflect light. Ripples, topographic contours and crystal, using repeated optical-grade crystal modules and brushed-gold hardware.' },
+      { num: '06', title: 'SEVEN STAGES', titleHtml: 'SEVEN <i>STAGES</i>', spine: 'SEVEN STAGES', category: 'BEVERAGE PACKAGING', caption: 'BEVERAGE PACKAGING DESIGN', target: 'page-32', cover: 'assets/selected-works/covers/seven-stages.webp', aria: 'SEVEN STAGES — Beverage Packaging Design', desc: 'A contemporary beverage packaging collection inspired by Rostam’s Seven Labours, translating each stage into an illustrated drink identity.' }
+    ],
+    moodboard: [
+      { cls: 'one', img: 'hormuz-landscape', caption: 'HORMUZ / LANDSCAPE', alt: 'Hormuz Island landscape and mineral textures from MAML DAS research' },
+      { cls: 'two', img: 'trace-texture', caption: 'TRACE / SURFACE STUDY', alt: 'TRACE sculptural leather texture and material exploration' },
+      { cls: 'three', img: 'shoe-study', caption: 'LINE / FORM STUDY', alt: 'Sculptural Elegance footwear ideation and material study' },
+      { cls: 'four', img: 'echo-ripples', caption: 'ECHO / RIPPLE & CRYSTAL', alt: 'ECHO lighting research: ripples, contours and crystal' },
+      { cls: 'five', img: 'monolith-material', caption: 'STONE × LEATHER', alt: 'MONOLITH stone and leather material board' },
+      { cls: 'six', img: 'hormuz-cultural', caption: 'CULTURAL ORIGINS', alt: 'MAML DAS cultural references and Hormuz inspirations' },
+      { cls: 'seven', img: 'seven-stages-research', caption: 'SEVEN STAGES / VISUAL RESEARCH', alt: 'Seven Stages cultural and visual packaging research' },
+      { cls: 'eight', img: 'maml-ideation', caption: 'HAND-FIRST / IDEATION', alt: 'MAML DAS handbag sketches and design development' }
     ]
   },
   // ---------------- PROJECT 01: MAML DAS (P05–P11) ----------------
