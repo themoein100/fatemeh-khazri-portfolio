@@ -30,7 +30,7 @@
     if (button) button.disabled = true;
     status.textContent = 'Sending your note…';
     const abort = new AbortController();
-    const timeout = setTimeout(() => abort.abort(), 20000);
+    const timeout = setTimeout(() => abort.abort(), 60000);
 
     try {
       const response = await fetch(ENDPOINT, {
