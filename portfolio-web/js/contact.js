@@ -9,7 +9,7 @@
   // Notes are delivered by FormSubmit (formsubmit.co) to this address. The very
   // first note only triggers an activation email there; delivery starts once
   // the link in it has been clicked.
-  const CONTACT_EMAIL = 'teresakhzri@gmail.com';
+  const CONTACT_EMAIL = 'www.teresakhzri@gmail.com';
   const ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
   const button = form.querySelector('.fk-note-send');
   let sending = false;
